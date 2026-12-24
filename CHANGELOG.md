@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+
+## [v0.2.0] - 2026-12-24
+
+### ✨ Features
+
+- require Python 3.12+ and run CI with uv (#12) ([db401b5](https://github.com/Dev-kitx/sqs-fargate-listener/commit/db401b583907e75c67b0517f3782da94cc390e83)) by @aakashbasa
+
 ## [v0.1.1] - 2026-04-21
 
 ### 📌 Other Changes
