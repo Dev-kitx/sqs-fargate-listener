@@ -573,7 +573,7 @@ The task role (or instance role) needs these actions on your queue:
 - Build a Docker image with your app and this package installed.
 
 	```dockerfile
-	FROM python:3.11-slim
+	FROM python:3.12-slim
 	WORKDIR /app
 	COPY . .
 	RUN pip install .

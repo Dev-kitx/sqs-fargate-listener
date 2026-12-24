@@ -9,7 +9,7 @@ import signal
 import threading
 import time
 from collections.abc import Callable, Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import boto3
@@ -134,7 +134,7 @@ class SqsListenerEngine:
         self.on_failure = on_failure
         self.health_check_port = health_check_port
         self._is_async = inspect.iscoroutinefunction(handler)
-        self._started_at = datetime.now(timezone.utc)
+        self._started_at = datetime.now(UTC)
 
         self.sqs = boto3.client(
             "sqs",
@@ -214,7 +214,7 @@ class SqsListenerEngine:
         self.stop_event.set()
 
     def _get_stats(self) -> dict[str, Any]:
-        uptime = (datetime.now(timezone.utc) - self._started_at).total_seconds()
+        uptime = (datetime.now(UTC) - self._started_at).total_seconds()
         with self._stats_lock:
             return {
                 "queue_url": self.queue_url,
